@@ -3,12 +3,7 @@ const pageNames = {overview:"Overview",research:"Research studio",projects:"Proj
 const agents = [
  {name:"Lead Researcher",role:"Research direction & discovery",icon:"✦",tone:"purple",status:"Ready",desc:"Frames the research question, searches trusted sources and maps the current state of knowledge."},
  {name:"Evidence Analyst",role:"Evidence quality & verification",icon:"◈",tone:"blue",status:"Ready",desc:"Checks source quality, compares claims and identifies limitations or conflicting evidence."},
- {name:"Synthesis Researcher",role:"Cross-perspective synthesis",icon:"✧",tone:"cyan",status:"Ready",desc:"Combines independent findings into a balanced explanation and clear conclusion."},
- {name:"Literature Scout",role:"Academic literature discovery",icon:"⌘",tone:"blue",status:"Ready",desc:"Finds relevant academic papers, reviews and institutional publications."},
- {name:"Counterpoint Reviewer",role:"Alternative views & limitations",icon:"⌘",tone:"purple",status:"Ready",desc:"Looks for counterarguments, missing context and unresolved research questions."},
- {name:"Fact Checker",role:"Claim validation",icon:"✓",tone:"green",status:"Ready",desc:"Cross-checks important statements against reliable and independent references."},
- {name:"Methods Reviewer",role:"Methodology review",icon:"⌁",tone:"orange",status:"Ready",desc:"Reviews how evidence was gathered and whether conclusions are supported by the methods."},
- {name:"Research Editor",role:"Report structure & clarity",icon:"▤",tone:"pink",status:"Ready",desc:"Organises findings, citations, caveats and the final report for readability."}
+ {name:"Synthesis Researcher",role:"Cross-perspective synthesis",icon:"✧",tone:"cyan",status:"Ready",desc:"Combines independent findings into a balanced explanation and clear conclusion."}
 ];
 let tasks = [
  {title:"Define product requirements",desc:"Clarify target users and first release scope.",owner:"Manager Agent",state:"done"},
