@@ -1,14 +1,14 @@
 const pages = ["overview","research","projects","office","agents","tasks","workflow","comms","workspace","testing","files","analytics","settings"];
-const pageNames = {overview:"Overview",research:"Research studio",projects:"Projects",office:"Virtual office",agents:"AI agents",tasks:"Task manager",workflow:"Workflow builder",comms:"Agent communication",workspace:"Code workspace",testing:"Testing center",files:"Files & docs",analytics:"Analytics",settings:"Settings"};
+const pageNames = {overview:"Overview",research:"Research studio",projects:"Projects",office:"Research office",agents:"Research team",tasks:"Task manager",workflow:"Workflow builder",comms:"Team discussions",workspace:"Code workspace",testing:"Testing center",files:"Files & docs",analytics:"Analytics",settings:"Settings"};
 const agents = [
- {name:"Manager Agent",role:"Orchestration & planning",icon:"✦",tone:"purple",status:"Coordinating",desc:"Turns product briefs into milestones, dependencies and clear task assignments."},
- {name:"Architect Agent",role:"System architecture",icon:"◈",tone:"blue",status:"Online",desc:"Designs the technical structure, data model and integration boundaries."},
- {name:"UI / UX Agent",role:"Product design",icon:"✧",tone:"cyan",status:"Designing",desc:"Creates user journeys, component systems and accessible interface specifications."},
- {name:"Frontend Agent",role:"Frontend engineering",icon:"⌘",tone:"blue",status:"Coding",desc:"Builds responsive interfaces and connects them to application APIs."},
- {name:"Backend Agent",role:"Backend engineering",icon:"⌘",tone:"purple",status:"Coding",desc:"Implements services, data access, validation and API contracts."},
- {name:"QA Agent",role:"Testing & quality",icon:"✓",tone:"green",status:"Testing",desc:"Checks expected behavior, edge cases and regression risks."},
- {name:"Debugging Agent",role:"Issue investigation",icon:"⌁",tone:"orange",status:"Online",desc:"Triages failures, identifies likely causes and proposes focused fixes."},
- {name:"Documentation Agent",role:"Knowledge & handoff",icon:"▤",tone:"pink",status:"Writing",desc:"Maintains setup guides, API notes, decisions and release documentation."}
+ {name:"Lead Researcher",role:"Research direction & discovery",icon:"✦",tone:"purple",status:"Ready",desc:"Frames the research question, searches trusted sources and maps the current state of knowledge."},
+ {name:"Evidence Analyst",role:"Evidence quality & verification",icon:"◈",tone:"blue",status:"Ready",desc:"Checks source quality, compares claims and identifies limitations or conflicting evidence."},
+ {name:"Synthesis Researcher",role:"Cross-perspective synthesis",icon:"✧",tone:"cyan",status:"Ready",desc:"Combines independent findings into a balanced explanation and clear conclusion."},
+ {name:"Literature Scout",role:"Academic literature discovery",icon:"⌘",tone:"blue",status:"Ready",desc:"Finds relevant academic papers, reviews and institutional publications."},
+ {name:"Counterpoint Reviewer",role:"Alternative views & limitations",icon:"⌘",tone:"purple",status:"Ready",desc:"Looks for counterarguments, missing context and unresolved research questions."},
+ {name:"Fact Checker",role:"Claim validation",icon:"✓",tone:"green",status:"Ready",desc:"Cross-checks important statements against reliable and independent references."},
+ {name:"Methods Reviewer",role:"Methodology review",icon:"⌁",tone:"orange",status:"Ready",desc:"Reviews how evidence was gathered and whether conclusions are supported by the methods."},
+ {name:"Research Editor",role:"Report structure & clarity",icon:"▤",tone:"pink",status:"Ready",desc:"Organises findings, citations, caveats and the final report for readability."}
 ];
 let tasks = [
  {title:"Define product requirements",desc:"Clarify target users and first release scope.",owner:"Manager Agent",state:"done"},
@@ -20,12 +20,12 @@ let tasks = [
  {title:"Review accessibility",desc:"Keyboard and contrast checks.",owner:"QA Agent",state:"todo"}
 ];
 const comms = [
- ["M","Manager Agent","I translated the Nova Commerce brief into milestones and assigned the design and architecture workstreams.","Planning · Just now","purple-bg"],
- ["A","Architect Agent","Proposed a modular service boundary and shared the API contract with Backend Agent.","Architecture · 5 min ago","blue-bg"],
- ["U","UI / UX Agent","Shared the first dashboard layout and component tokens with Frontend Agent.","Design handoff · 9 min ago","blue-bg"],
- ["F","Frontend Agent","Acknowledged the design handoff. Navigation shell is in progress.","Development · 12 min ago","green-bg"],
- ["Q","QA Agent","Prepared a smoke-test checklist. Waiting for the first build artifact.","Quality · 18 min ago","orange-bg"],
- ["D","Documentation Agent","Captured setup assumptions and open questions in the project notes.","Documentation · 26 min ago","pink-bg"]
+ ["R","Lead Researcher","Ready to investigate a new research question and locate primary sources.","Discovery · Ready","purple-bg"],
+ ["E","Evidence Analyst","Will review source quality, conflicting claims and research limitations.","Evidence review · Ready","blue-bg"],
+ ["S","Synthesis Researcher","Will connect findings and prepare a balanced conclusion.","Synthesis · Ready","green-bg"],
+ ["L","Literature Scout","Ready to locate relevant papers and institutional reports.","Literature search · Ready","blue-bg"],
+ ["C","Counterpoint Reviewer","Will look for alternative explanations and unanswered questions.","Critical review · Ready","orange-bg"],
+ ["F","Fact Checker","Ready to cross-check key claims against independent sources.","Verification · Ready","pink-bg"]
 ];
 const $ = (id)=>document.getElementById(id);
 function makeSnow(){const layer=$("snowfall");if(!layer||layer.childElementCount)return;for(let i=0;i<64;i++){const flake=document.createElement("i");flake.className="snowflake";flake.style.setProperty("--x",Math.random()*100+"%");flake.style.setProperty("--size",(2+Math.random()*4)+"px");flake.style.setProperty("--opacity",(0.25+Math.random()*0.65).toFixed(2));flake.style.setProperty("--duration",(9+Math.random()*15)+"s");flake.style.setProperty("--delay",(-Math.random()*22)+"s");layer.appendChild(flake)}}
