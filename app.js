@@ -1,5 +1,5 @@
-const pages = ["overview","projects","office","agents","tasks","workflow","comms","workspace","testing","files","analytics","settings"];
-const pageNames = {overview:"Overview",projects:"Projects",office:"Virtual office",agents:"AI agents",tasks:"Task manager",workflow:"Workflow builder",comms:"Agent communication",workspace:"Code workspace",testing:"Testing center",files:"Files & docs",analytics:"Analytics",settings:"Settings"};
+const pages = ["overview","research","projects","office","agents","tasks","workflow","comms","workspace","testing","files","analytics","settings"];
+const pageNames = {overview:"Overview",research:"Research studio",projects:"Projects",office:"Virtual office",agents:"AI agents",tasks:"Task manager",workflow:"Workflow builder",comms:"Agent communication",workspace:"Code workspace",testing:"Testing center",files:"Files & docs",analytics:"Analytics",settings:"Settings"};
 const agents = [
  {name:"Manager Agent",role:"Orchestration & planning",icon:"✦",tone:"purple",status:"Coordinating",desc:"Turns product briefs into milestones, dependencies and clear task assignments."},
  {name:"Architect Agent",role:"System architecture",icon:"◈",tone:"blue",status:"Online",desc:"Designs the technical structure, data model and integration boundaries."},
@@ -48,4 +48,68 @@ $("runWorkflowBtn").addEventListener("click",()=>{toast("Demo workflow started: 
 $("runTestsBtn").addEventListener("click",()=>{toast("Sample checks completed: 3 passed, 1 needs review.");$("testResults").insertAdjacentHTML("afterbegin",'<div class="test-row"><span class="test-pass">✓</span><span><b>Workspace smoke test</b><small>Sample run · 0.31s · Just now</small></span><span class="status-pill complete">Passed</span></div>')});
 $("copyCodeBtn").addEventListener("click",()=>{const code=document.querySelector(".code-panel code").innerText;navigator.clipboard?.writeText(code).then(()=>toast("Example copied to clipboard.")).catch(()=>toast("Select and copy the code preview."))});
 $("uploadInfoBtn").addEventListener("click",()=>toast("File storage will be available when a backend is connected."));
+
+const researchAgentDefaults=[
+ {name:"Lead Researcher",status:"Searching independently"},
+ {name:"Evidence Analyst",status:"Checking claims and counterpoints"},
+ {name:"Synthesis Researcher",status:"Preparing final synthesis"}
+];
+function setResearchAgents(statuses){
+ const root=$("researchAgents");
+ root.innerHTML=researchAgentDefaults.map((agent,i)=>'<article class="research-agent"><span class="agent-icon '+["purple","blue","green"][i]+'">'+["R1","R2","R3"][i]+'</span><div><b>'+agent.name+'</b><small>'+agent.status+'</small></div><span class="agent-state">'+(statuses&&statuses[i]||"Standby")+'</span></article>').join("");
+ const labels=["officeLeadStatus","officeEvidenceStatus","officeSynthesisStatus"];
+ labels.forEach((id,i)=>$(id).textContent=(statuses&&statuses[i])||"Waiting");
+}
+let latestResearchText="";
+$("researchForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const question=$("researchQuestion").value.trim();
+ if(!question)return;
+ const button=$("startResearchBtn");
+ button.disabled=true;button.textContent="Researching…";
+ $("researchLoading").hidden=false;$("researchResults").hidden=true;
+ setResearchAgents(["Searching…","Reviewing…","Waiting for findings"]);
+ try{
+  const response=await fetch("/api/research",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question})});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"Research could not be completed.");
+  setResearchAgents(["Completed","Completed","Completed"]);
+  $("researchReportTitle").textContent="Research: "+question.slice(0,90);
+  $("researchSummary").textContent=data.summary||"The research team completed its review.";
+  $("researchFindings").replaceChildren();
+  (data.agents||[]).forEach(agent=>{
+   const card=document.createElement("article");card.className="finding-card";
+   const title=document.createElement("h3");title.textContent=agent.name;
+   const body=document.createElement("p");body.textContent=agent.findings||"No separate findings were returned.";
+   card.append(title,body);$("researchFindings").append(card);
+  });
+  $("researchConclusion").textContent=data.conclusion||"No conclusion was returned.";
+  const sourceList=$("researchSources");sourceList.replaceChildren();
+  (data.sources||[]).forEach(source=>{
+   if(!source.url||!/^https?:\/\//i.test(source.url))return;
+   const li=document.createElement("li"),a=document.createElement("a");
+   a.href=source.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=source.title||source.url;
+   li.append(a);sourceList.append(li);
+  });
+  latestResearchText=[data.summary||"",...(data.agents||[]).map(a=>a.name+"\n"+a.findings), "CONCLUSION\n"+(data.conclusion||""), "SOURCES\n"+(data.sources||[]).map(s=>s.title+" — "+s.url).join("\n")].join("\n\n");
+  $("researchResults").hidden=false;
+  comms.unshift(["R","Lead Researcher","Completed independent web research for: "+question.slice(0,150),"Research · Just now","purple-bg"]);
+  comms.unshift(["E","Evidence Analyst","Reviewed source-backed findings and noted uncertainty and conflicting evidence.","Evidence review · Just now","blue-bg"]);
+  comms.unshift(["S","Synthesis Researcher","Prepared the final report and conclusion.","Synthesis · Just now","green-bg"]);
+  renderComms();
+  toast("Research report is ready.");
+ }catch(error){
+  setResearchAgents(["Error","Not started","Not started"]);
+  toast(error.message);
+ }finally{
+  $("researchLoading").hidden=true;button.disabled=false;button.innerHTML='Start research <span>→</span>';
+ }
+});
+$("copyResearchBtn").addEventListener("click",async()=>{
+ if(!latestResearchText)return;
+ try{await navigator.clipboard.writeText(latestResearchText);toast("Research report copied.");}
+ catch{toast("Clipboard access was unavailable.");}
+});
+setResearchAgents();
+
 renderAgents();renderTasks();renderProjects();renderComms();makeSnow();
