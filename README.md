@@ -28,3 +28,18 @@ To turn this into a production multi-agent platform, add an authenticated API se
 
 ## Deployment
 The repository is configured for Vercel static hosting. Connect the GitHub repository to Vercel and deploy the `main` branch.
+
+
+## Multi-agent research studio
+- Three independent specialist agents run parallel web research using the OpenAI Responses API web search tool.
+- A Research Director synthesizes the reports into a summary and balanced conclusion.
+- Source links are collected from web-search citations and shown in the report.
+- Research requests are handled by the serverless endpoint at `/api/research`; the browser never receives the API key.
+
+## Connect the AI provider
+1. In Vercel, open the `bengai` project and go to **Settings → Environment Variables**.
+2. Add `OPENAI_API_KEY` with your own API key. Select Production (and Preview if desired), then save.
+3. Redeploy the latest commit so the serverless endpoint receives the variable.
+4. Never paste the key into `app.js`, `index.html`, GitHub source files, or a public message.
+
+The research endpoint uses the Responses API with the hosted `web_search` tool. Each research run makes three parallel research calls and one synthesis call, so API usage and charges depend on the model and search activity. Keep research questions focused.
