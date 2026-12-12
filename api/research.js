@@ -87,3 +87,6 @@ module.exports = async function handler(req, res) {
     return res.status(502).json({ error: error.message || "Research service is temporarily unavailable. Please try again." });
   }
 };
+
+// Allow time for parallel web research and the final synthesis request.
+module.exports.config = { maxDuration: 60 };
