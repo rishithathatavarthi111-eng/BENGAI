@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090b12" />
-  <meta name="description" content="AutoDev AI — an intelligent workspace for planning, building, testing and shipping software with coordinated AI agents." />
-  <title>AutoDev AI — Autonomous Software Studio</title>
+  <meta name="description" content="BENGAI Research Collective — a multi-agent research workspace for investigating questions, reviewing evidence and producing sourced reports." />
+  <title>BENGAI — Research Collective</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,21 +16,21 @@
   <div class="winter-glow" aria-hidden="true"></div>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#" aria-label="AutoDev AI home">
+      <a class="brand" href="#" aria-label="BENGAI Research Collective home">
         <span class="brand-mark"><span></span><span></span><span></span></span>
-        <span>auto<span class="brand-accent">dev</span><small>AI SOFTWARE STUDIO</small></span>
+        <span>BENG<span class="brand-accent">AI</span><small>RESEARCH COLLECTIVE</small></span>
       </a>
-      <div class="workspace-switch"><span class="workspace-icon">A</span><span><b>Acme workspace</b><small>Personal workspace</small></span><span class="chevron">⌄</span></div>
-      <div class="nav-label">WORKSPACE</div>
+      <div class="workspace-switch"><span class="workspace-icon">A</span><span><b>Research collective</b><small>Research workspace</small></span><span class="chevron">⌄</span></div>
+      <div class="nav-label">RESEARCH WORKSPACE</div>
       <nav class="nav-list">
-        <button class="nav-item" data-page="research"><span class="nav-icon">⌕</span>Research studio <span class="live-dot"></span></button>
-        <button class="nav-item active" data-page="overview"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-item active" data-page="research"><span class="nav-icon">⌕</span>Research studio <span class="live-dot"></span></button>
+        <button class="nav-item" data-page="overview"><span class="nav-icon">◫</span>Overview</button>
         <button class="nav-item" data-page="projects"><span class="nav-icon">▣</span>Projects <span class="nav-count">3</span></button>
-        <button class="nav-item" data-page="office"><span class="nav-icon">⌘</span>Virtual office <span class="live-dot"></span></button>
-        <button class="nav-item" data-page="agents"><span class="nav-icon">✳</span>AI agents</button>
+        <button class="nav-item" data-page="office"><span class="nav-icon">⌘</span>Research office <span class="live-dot"></span></button>
+        <button class="nav-item" data-page="agents"><span class="nav-icon">✳</span>Research team</button>
         <button class="nav-item" data-page="tasks"><span class="nav-icon">☷</span>Task manager <span class="nav-count" id="taskCount">8</span></button>
         <button class="nav-item" data-page="workflow"><span class="nav-icon">⑂</span>Workflow builder</button>
-        <button class="nav-item" data-page="comms"><span class="nav-icon">⌁</span>Agent communication</button>
+        <button class="nav-item" data-page="comms"><span class="nav-icon">⌁</span>Team discussions</button>
       </nav>
       <div class="nav-label nav-label-spaced">BUILD & SHIP</div>
       <nav class="nav-list">
@@ -42,17 +42,17 @@
       <div class="sidebar-bottom">
         <div class="usage-card"><div class="usage-top"><span>Monthly usage</span><b>68%</b></div><div class="usage-track"><i></i></div><small>6,820 of 10,000 credits used</small></div>
         <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
-        <div class="profile"><div class="avatar user-avatar">R</div><span><b>Rishitha</b><small>Workspace owner</small></span><span class="more">•••</span></div>
+        <div class="profile"><div class="avatar user-avatar">R</div><span><b>Research lead</b><small>Workspace owner</small></span><span class="more">•••</span></div>
       </div>
     </aside>
     <main class="main">
       <header class="topbar">
         <button class="mobile-menu" id="mobileMenu">☰</button>
         <div class="crumb">Workspace <span>/</span> <b id="crumbCurrent">Overview</b></div>
-        <div class="top-actions"><div class="system-status"><i></i> All systems operational</div><button class="icon-btn" title="Notifications">♧<em></em></button><button class="help-btn">Help center ↗</button></div>
+        <div class="top-actions"><div class="system-status"><i></i> Research network online</div><button class="icon-btn" title="Notifications">♧<em></em></button><button class="help-btn">Research guide ↗</button></div>
       </header>
       <div class="page-wrap">
-        <section class="page active-page" id="page-overview">
+        <section class="page" id="page-overview">
           <div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> AUTONOMOUS DEVELOPMENT PLATFORM</div><h1>Good morning, Rishitha <span class="wave">✳</span></h1><p class="subheading">Your AI team is ready. Here's what's happening across your workspace.</p></div><button class="primary-btn" id="newProjectBtn"><span>＋</span> New project</button></div>
           <div class="stats-grid">
             <article class="stat-card"><div class="stat-head"><span>Active projects</span><span class="stat-icon purple">▣</span></div><div class="stat-value">03 <span class="trend">↗ 1 this week</span></div><div class="stat-foot">Across your workspace</div></article>
@@ -66,13 +66,13 @@
           </div>
           <div class="bottom-grid"><section class="panel projects-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR WORK</div><h2>Recent projects</h2></div><button class="text-btn" data-go="projects">View all →</button></div><div class="project-table"><div class="project-row project-header"><span>PROJECT</span><span>STATUS</span><span>PROGRESS</span><span>UPDATED</span></div><div class="project-row"><div class="project-name"><span class="project-symbol violet">N</span><span><b>Nova Commerce</b><small>Full-stack e-commerce platform</small></span></div><span class="status-pill building">● In progress</span><div class="progress-cell"><div class="progress-track"><i style="width:72%"></i></div><small>72%</small></div><span class="muted">2 min ago</span></div><div class="project-row"><div class="project-name"><span class="project-symbol blue">F</span><span><b>FinTrack Mobile</b><small>Personal finance application</small></span></div><span class="status-pill review">● In review</span><div class="progress-cell"><div class="progress-track"><i style="width:91%"></i></div><small>91%</small></div><span class="muted">1 hour ago</span></div><div class="project-row"><div class="project-name"><span class="project-symbol green">C</span><span><b>Campus Connect</b><small>Student community platform</small></span></div><span class="status-pill complete">● Completed</span><div class="progress-cell"><div class="progress-track"><i style="width:100%"></i></div><small>100%</small></div><span class="muted">Yesterday</span></div></div></section><section class="panel tasks-panel"><div class="panel-heading"><div><div class="eyebrow">SPRINT OVERVIEW</div><h2>Task progress</h2></div><button class="text-btn" data-go="tasks">See tasks →</button></div><div class="task-summary"><div class="donut"><div><b>68%</b><small>Completed</small></div></div><div class="task-legend"><div><i class="legend-dot done"></i><span>Completed</span><b>17</b></div><div><i class="legend-dot progress"></i><span>In progress</span><b>6</b></div><div><i class="legend-dot todo"></i><span>To do</span><b>2</b></div></div></div><div class="sprint-note"><span>✦</span> Your team is moving 14% faster than last sprint.</div></section></div>
         </section>
-        <section class="page" id="page-research">
-          <div class="page-title-row"><div><div class="eyebrow">MULTI-AGENT INTELLIGENCE</div><h1>Research studio</h1><p class="subheading">Give your research question to a team of AI specialists. They search, challenge evidence and prepare a sourced conclusion.</p></div><span class="status-pill building">✦ 3 specialist agents</span></div>
+        <section class="page active-page" id="page-research">
+          <div class="page-title-row"><div><div class="eyebrow">MULTI-AGENT RESEARCH COLLECTIVE</div><h1>Your research office</h1><p class="subheading">Bring a question to your research team. Each specialist investigates from a different angle, compares evidence and contributes to one clear, sourced report.</p></div><span class="status-pill building">✦ 3 specialist agents</span></div>
           <div class="panel research-hero">
-            <div class="research-orb">✦</div><div><div class="eyebrow">YOUR RESEARCH BRIEF</div><h2>What should the team investigate?</h2><p>Ask a focused question. The agents will search the web independently, compare findings and synthesize a report with source links.</p></div>
+            <div class="research-orb">✦</div><div><div class="eyebrow">RESEARCH DIRECTOR’S BRIEF</div><h2>What should the research team investigate?</h2><p>Submit a topic or research question. Your specialists work in parallel, examine evidence quality and bring their findings into the central review room.</p></div>
             <form id="researchForm" class="research-form"><label for="researchQuestion">Research question</label><textarea id="researchQuestion" rows="4" maxlength="3000" required placeholder="Example: How can AI help improve early disease detection, and what are the main limitations?"></textarea><div class="research-form-foot"><span>Web research · Evidence review · Final conclusion</span><button class="primary-btn" id="startResearchBtn" type="submit">Start research <span>→</span></button></div></form>
           </div>
-          <div class="research-layout"><section class="panel"><div class="panel-heading"><div><div class="eyebrow">THE RESEARCH TEAM</div><h2>Specialist agents</h2></div><span class="live-dot"></span></div><div class="research-agent-list" id="researchAgents"><article class="research-agent"><span class="agent-icon purple">R1</span><div><b>Lead Researcher</b><small>Finds current information and primary sources.</small></div><span class="agent-state">Standby</span></article><article class="research-agent"><span class="agent-icon blue">R2</span><div><b>Evidence Analyst</b><small>Checks claims, limitations and conflicting findings.</small></div><span class="agent-state">Standby</span></article><article class="research-agent"><span class="agent-icon green">R3</span><div><b>Synthesis Researcher</b><small>Connects the findings into a balanced conclusion.</small></div><span class="agent-state">Standby</span></article></div></section><section class="panel research-office-mini"><div class="eyebrow">VIRTUAL RESEARCH OFFICE</div><h2>Research floor</h2><div class="mini-office"><div class="mini-room"><span>LEAD DESK</span><i>✦</i><small id="officeLeadStatus">Waiting</small></div><div class="mini-room"><span>EVIDENCE LAB</span><i>◈</i><small id="officeEvidenceStatus">Waiting</small></div><div class="mini-room"><span>SYNTHESIS ROOM</span><i>⌘</i><small id="officeSynthesisStatus">Waiting</small></div></div><p class="muted">Agent status updates are based on the completed research request.</p></section></div>
+          <div class="research-layout"><section class="panel"><div class="panel-heading"><div><div class="eyebrow">YOUR SPECIALIST DEPARTMENTS</div><h2>Research departments</h2></div><span class="live-dot"></span></div><div class="research-agent-list" id="researchAgents"><article class="research-agent"><span class="agent-icon purple">R1</span><div><b>Lead Researcher</b><small>Finds current information and primary sources.</small></div><span class="agent-state">Standby</span></article><article class="research-agent"><span class="agent-icon blue">R2</span><div><b>Evidence Analyst</b><small>Checks claims, limitations and conflicting findings.</small></div><span class="agent-state">Standby</span></article><article class="research-agent"><span class="agent-icon green">R3</span><div><b>Synthesis Researcher</b><small>Connects the findings into a balanced conclusion.</small></div><span class="agent-state">Standby</span></article></div></section><section class="panel research-office-mini"><div class="eyebrow">THE RESEARCH FLOOR</div><h2>A shared research office</h2><div class="mini-office"><div class="mini-room"><span>DISCOVERY ROOM</span><i>✦</i><small id="officeLeadStatus">Waiting</small></div><div class="mini-room"><span>EVIDENCE LAB</span><i>◈</i><small id="officeEvidenceStatus">Waiting</small></div><div class="mini-room"><span>EDITORIAL ROOM</span><i>⌘</i><small id="officeSynthesisStatus">Waiting</small></div></div><p class="muted">Agent status updates are based on the completed research request.</p></section></div>
           <section class="panel research-results" id="researchResults" hidden><div class="panel-heading"><div><div class="eyebrow">RESEARCH OUTPUT</div><h2 id="researchReportTitle">Research report</h2></div><button class="secondary-btn" id="copyResearchBtn" type="button">Copy report</button></div><div class="research-summary" id="researchSummary"></div><div class="research-findings-grid" id="researchFindings"></div><div class="research-conclusion"><div class="eyebrow">FINAL CONCLUSION</div><div id="researchConclusion"></div></div><div class="research-sources"><h3>Sources consulted</h3><ol id="researchSources"></ol></div></section>
           <div class="research-loading panel" id="researchLoading" hidden><div class="loading-orbit"></div><div><b>Your research team is working</b><p>Three independent research passes are running. The final report will appear after evidence review and synthesis.</p></div></div>
         </section>
