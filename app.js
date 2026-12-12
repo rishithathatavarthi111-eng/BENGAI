@@ -45,15 +45,24 @@ $("copyCodeBtn").addEventListener("click",()=>{const code=document.querySelector
 $("uploadInfoBtn").addEventListener("click",()=>toast("File storage will be available when a backend is connected."));
 
 const researchAgentDefaults=[
- {name:"Lead Researcher",status:"Investigating the question"},
- {name:"Evidence Analyst",status:"Reviewing assumptions and limitations"},
- {name:"Synthesis Researcher",status:"Preparing the final synthesis"}
+ {name:"Dr. Rhea Morgan",role:"Lead Researcher",task:"Defines the scope, background and key research questions.",face:"👩🏻‍🔬"},
+ {name:"Noah Bennett",role:"Literature Scout",task:"Organises relevant concepts and research reference leads.",face:"👨🏻‍💻"},
+ {name:"Amara Chen",role:"Evidence Analyst",task:"Reviews claim strength, limitations and counterarguments.",face:"👩🏽‍💼"}
 ];
 function setResearchAgents(statuses){
  const root=$("researchAgents");
- root.innerHTML=researchAgentDefaults.map((agent,i)=>'<article class="research-agent"><span class="agent-icon '+["purple","blue","green"][i]+'">'+["R1","R2","R3"][i]+'</span><div><b>'+agent.name+'</b><small>'+agent.status+'</small></div><span class="agent-state">'+(statuses&&statuses[i]||"Standby")+'</span></article>').join("");
- const labels=["officeLeadStatus","officeEvidenceStatus","officeSynthesisStatus"];
- labels.forEach((id,i)=>$(id).textContent=(statuses&&statuses[i])||"Waiting");
+ const activity=$("researchActivity");
+ const roomIds=["roomLeadState","roomLiteratureState","roomEvidenceState"];
+ root.innerHTML=researchAgentDefaults.map((agent,i)=>{
+  const state=(statuses&&statuses[i])||"Ready";
+  return '<article class="research-agent"><span class="agent-icon portrait-token">'+agent.face+'</span><div><b>'+agent.name+' <em>· '+agent.role+'</em></b><small>'+agent.task+'</small></div><span class="agent-state">'+state+'</span></article>';
+ }).join("");
+ activity.innerHTML=researchAgentDefaults.map((agent,i)=>{
+  const state=(statuses&&statuses[i])||"Ready";
+  const detail=state==="Ready"?"Waiting for the next research brief.":state==="Completed"?"Finished this stage of the coordinated research request.":state==="Error"?"This stage could not complete because the research request returned an error.":agent.task;
+  return '<div class="research-activity-row"><span class="activity-face">'+agent.face+'</span><div><b>'+agent.name+' <em>· '+agent.role+'</em></b><p>'+detail+'</p></div><small class="'+(state==="Completed"?"done":state==="Error"?"error":"working")+'">'+state.toUpperCase()+'</small></div>';
+ }).join("");
+ roomIds.forEach((id,i)=>{const node=$(id);if(node){const state=(statuses&&statuses[i])||"READY";node.textContent="● "+state.toUpperCase();node.classList.toggle("busy",state!=="Ready"&&state!=="Completed"&&state!=="Error");}});
 }
 let latestResearchText="";
 $("researchForm").addEventListener("submit",async event=>{
@@ -63,7 +72,7 @@ $("researchForm").addEventListener("submit",async event=>{
  const button=$("startResearchBtn");
  button.disabled=true;button.textContent="Researching…";
  $("researchLoading").hidden=false;$("researchResults").hidden=true;
- setResearchAgents(["Searching…","Reviewing…","Waiting for findings"]);
+ setResearchAgents(["Working on research brief…","Mapping literature…","Waiting for evidence review…"]);
  try{
   const response=await fetch("/api/research",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question})});
   const data=await response.json();
@@ -94,7 +103,7 @@ $("researchForm").addEventListener("submit",async event=>{
   renderComms();
   toast("Research report is ready.");
  }catch(error){
-  setResearchAgents(["Error","Not started","Not started"]);
+  setResearchAgents(["Error","Ready","Ready"]);
   toast(error.message);
  }finally{
   $("researchLoading").hidden=true;button.disabled=false;button.innerHTML='Start research <span>→</span>';
@@ -105,6 +114,6 @@ $("copyResearchBtn").addEventListener("click",async()=>{
  try{await navigator.clipboard.writeText(latestResearchText);toast("Research report copied.");}
  catch{toast("Clipboard access was unavailable.");}
 });
-setResearchAgents();
+setResearchAgents(["Ready","Ready","Ready"]);
 
 renderAgents();renderTasks();renderProjects();renderComms();makeSnow();
