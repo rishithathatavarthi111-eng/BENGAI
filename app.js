@@ -46,8 +46,8 @@ $("uploadInfoBtn").addEventListener("click",()=>toast("File storage will be avai
 
 const researchAgentDefaults=[
  {name:"Dr. Rhea Morgan",role:"Lead Researcher",task:"Defines the scope, background and key research questions.",face:"👩🏻‍🔬"},
- {name:"Noah Bennett",role:"Literature Scout",task:"Organises relevant concepts and research reference leads.",face:"👨🏻‍💻"},
- {name:"Amara Chen",role:"Evidence Analyst",task:"Reviews claim strength, limitations and counterarguments.",face:"👩🏽‍💼"}
+ {name:"Noah Bennett",role:"Evidence Analyst",task:"Reviews the strength of claims, limitations and counterarguments.",face:"👨🏻‍💻"},
+ {name:"Amara Chen",role:"Data Analyst",task:"Examines relevant quantitative patterns and measurements without inventing statistics.",face:"👩🏽‍💼"}
 ];
 function setResearchAgents(statuses){
  const root=$("researchAgents");
