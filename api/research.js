@@ -1,6 +1,6 @@
 // Vercel serverless endpoint: parallel Gemini research agents + evidence synthesis.
 // Set GEMINI_API_KEY in Vercel Project Settings > Environment Variables.
-const MODEL = process.env.GEMINI_RESEARCH_MODEL || "gemini-2.5-flash";
+const MODEL = process.env.GEMINI_RESEARCH_MODEL || "gemini-3.5-flash-lite";
 
 function extractText(payload) {
   return (payload.candidates || [])
