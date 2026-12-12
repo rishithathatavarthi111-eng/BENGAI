@@ -45,9 +45,9 @@ $("copyCodeBtn").addEventListener("click",()=>{const code=document.querySelector
 $("uploadInfoBtn").addEventListener("click",()=>toast("File storage will be available when a backend is connected."));
 
 const researchAgentDefaults=[
- {name:"Lead Researcher",status:"Searching independently"},
- {name:"Evidence Analyst",status:"Checking claims and counterpoints"},
- {name:"Synthesis Researcher",status:"Preparing final synthesis"}
+ {name:"Lead Researcher",status:"Investigating the question"},
+ {name:"Evidence Analyst",status:"Reviewing assumptions and limitations"},
+ {name:"Synthesis Researcher",status:"Preparing the final synthesis"}
 ];
 function setResearchAgents(statuses){
  const root=$("researchAgents");
@@ -88,8 +88,8 @@ $("researchForm").addEventListener("submit",async event=>{
   });
   latestResearchText=[data.summary||"",...(data.agents||[]).map(a=>a.name+"\n"+a.findings), "CONCLUSION\n"+(data.conclusion||""), "SOURCES\n"+(data.sources||[]).map(s=>s.title+" — "+s.url).join("\n")].join("\n\n");
   $("researchResults").hidden=false;
-  comms.unshift(["R","Lead Researcher","Completed independent web research for: "+question.slice(0,150),"Research · Just now","purple-bg"]);
-  comms.unshift(["E","Evidence Analyst","Reviewed source-backed findings and noted uncertainty and conflicting evidence.","Evidence review · Just now","blue-bg"]);
+  comms.unshift(["R","Lead Researcher","Completed a specialist research review for: "+question.slice(0,150),"Research · Just now","purple-bg"]);
+  comms.unshift(["E","Evidence Analyst","Reviewed the analysis for assumptions, uncertainty and conflicting perspectives.","Evidence review · Just now","blue-bg"]);
   comms.unshift(["S","Synthesis Researcher","Prepared the final report and conclusion.","Synthesis · Just now","green-bg"]);
   renderComms();
   toast("Research report is ready.");
